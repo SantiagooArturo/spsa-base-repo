@@ -1,0 +1,14 @@
+{
+    "permissions": {
+        "deny": [
+            "Read(./.env)",
+            "Read(./.env.*)",
+            "Read(./secretos/**)",
+            "Edit(./.env)",
+            "Edit(./secretos/**)",
+            "Bash(cat .env*)",
+            "Bash(cat secretos/*)"
+        ],
+        "allow": ["Read(./.env.example)"]
+    }
+}
