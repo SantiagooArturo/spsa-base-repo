@@ -97,7 +97,7 @@ qué**; `docs/code-review` dice **cómo** se escribe.
 | Pregunta | Decisión |
 |---|---|
 | ¿Dónde va el código que habla con un servicio externo? | `src/server/integrations/<servicio>/` con `import "server-only"`. Un cliente por servicio, que devuelve `AsyncAppResult`. |
-| ¿Credenciales? | Variables en `.env`, declaradas en `src/config/env.ts` (zod) y leídas desde `ServerConfig`. Nunca en el código. `.env.example` se actualiza con el nombre (sin el valor). |
+| ¿Credenciales? | Variables en `.env`, declaradas en `src/config/env.ts` (zod; empieza vacío y cada variable declarada se vuelve obligatoria) y leídas desde `ServerConfig`. Nunca en el código. `.env.example` se actualiza con el nombre (sin el valor). |
 | ¿Cuentas de servicio de Google (BigQuery, Sheets, Drive)? | El JSON vive en `secretos/` (ignorada por git) y la ruta va en `GOOGLE_APPLICATION_CREDENTIALS`. En producción, la cuenta de servicio de Cloud Run, sin archivo. |
 | ¿BigQuery? | `@google-cloud/bigquery`, solo lectura, consultas con parámetros. Nunca concatenar texto en una consulta. |
 | ¿Google Sheets? | Solo para **leer o exportar** a una hoja (`googleapis`). Nunca como base de datos de la app. |

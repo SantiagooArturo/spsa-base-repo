@@ -99,6 +99,9 @@ Una tarea está **terminada** solo si pasan `pnpm check`, `pnpm typecheck`, `pnp
 
 - `.env` y `secretos/` los llena la persona; **no los leas ni los muestres** (están bloqueados en
   `.claude/settings.json`). Para saber qué variables existen, lee `.env.example` y `src/config/env.ts`.
+- `src/config/env.ts` empieza vacío: toda variable declarada ahí es obligatoria y, si falta en el `.env`,
+  la app no arranca (`Invalid environment variables`). Declara una variable solo cuando la persona confirme
+  que ya la puso en su `.env`. Cada valor en una sola línea; nunca un JSON de varias líneas en el `.env`.
 - Si necesitas una variable nueva: agrégala a `src/config/env.ts` y a `.env.example` (sin valor) y dile a la persona
   qué poner y de dónde sacarlo.
 - Si algo falla, pide el **mensaje de error**, nunca la llave.
